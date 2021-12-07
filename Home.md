@@ -3,7 +3,7 @@
 Here You can find information about **CompilerWebApp's **modules:
 * Frontend
 * Backend
-* Compiler
+* [Compiler](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Compiler)
 * Runner
 * Admin panel
 
