@@ -1,6 +1,8 @@
 # Welcome to the **CompilerWebApp** wiki!
 
-Here You can find information about **CompilerWebApp**:
+Here You can find information about **CompilerWebApp**.
+
+![CompilerWebApp_logo](images/common/cw-logo.png)
 
 
 
