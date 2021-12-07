@@ -1,6 +1,6 @@
 ### Content
 * Frontend
 * Backend
-* Compiler
+* [Compiler](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Compiler)
 * Runner
 * Admin panel
