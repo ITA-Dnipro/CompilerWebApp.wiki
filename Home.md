@@ -2,7 +2,7 @@
 
 Here You can find information about **CompilerWebApp**.
 
-![CompilerWebApp_logo](images/common/cw-logo.png){:height="50%" width="50%"}
+![CompilerWebApp_logo](images/common/cw-logo.png)
 
 
 
