@@ -71,7 +71,7 @@ To be competitive, a product needs to have high quality, performance and securit
 * Frontend
 * Backend
 * [Compiler](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Compiler)
-* Runner
+* [Runner](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Compiler)
 * Admin panel
 
 
