@@ -36,6 +36,9 @@ To be competitive, a product needs to have high quality, performance and securit
 * figment
 * serde
 * uuid
+* seccompiler
+* sharedlib
+* nix
 
 
 ### Frameworks
@@ -71,7 +74,7 @@ To be competitive, a product needs to have high quality, performance and securit
 * Frontend
 * Backend
 * [Compiler](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Compiler)
-* [Runner](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Compiler)
+* [Runner](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Runner)
 * Admin panel
 
 
