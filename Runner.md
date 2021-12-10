@@ -16,3 +16,10 @@ pub fn run_code<'time>(
 ### Result
 * `Result<OutputData, Error>`
 * `OutputData` is a struct that contains results of running code: stdout, stderr
+
+# Config
+### Config path
+Runner tries to find config file in following order:
+* read path from `CWA_RUNNER_CONFIG_PATH` environment variable
+* <current-working-directory>/config.yaml 
+* /etc/CompilerWebApp/config.yaml
