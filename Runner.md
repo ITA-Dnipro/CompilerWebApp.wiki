@@ -9,3 +9,10 @@ pub fn run_code<'time>(
     logger: &'time Logger
 ) -> Result<OutputData, Error> 
 ```
+Args:
+* `lang` - CompilerType's enum variant, corresponds to compiled language
+* `object_path` - path to shared object
+* `logger` - logger
+# Result
+* `Result<OutputData, Error>`
+* `OutputData` is a struct that contains results of running code: stdout, stderr
