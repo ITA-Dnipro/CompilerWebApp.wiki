@@ -2,5 +2,5 @@
 * Frontend
 * [Backend](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Backend)
 * [Compiler](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Compiler)
-* Runner
+* [Runner](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Runner)
 * Admin panel
