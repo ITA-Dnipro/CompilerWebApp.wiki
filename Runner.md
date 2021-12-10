@@ -9,7 +9,7 @@ pub fn run_code<'time>(
     logger: &'time Logger
 ) -> Result<OutputData, Error> 
 ```
-Args:
+### Args
 * `lang` - CompilerType's enum variant, corresponds to compiled language
 * `object_path` - path to shared object
 * `logger` - logger
