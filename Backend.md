@@ -4,7 +4,7 @@ On this page you will find information about how and why our backend and its par
 ## Things to know beore you move forward
 
 ### What is a backend?
-It's a server-side application that handles requests. It may also be reffered to as **_the server_**.
+It's a server-side application that handles requests. It may also be referred to as **_the server_**.
 
 ### What is a request?
 This refers to HTTP requests. Our server receives HTTP requests, handles them, and sends back HTTP responses.
@@ -33,7 +33,7 @@ Official guide explains things way better than I ever could, so this page will c
 
 Main [steps](https://rocket.rs/v0.5-rc/guide/overview/) to write a basic server:
 1. Anotate a main function with the [`#[launch]`](https://rocket.rs/v0.5-rc/guide/overview/#launching) marco;
-2. Write requests [handlers](https://rocket.rs/v0.5-rc/guide/overview/#routing);
+2. Write request [handlers](https://rocket.rs/v0.5-rc/guide/overview/#routing);
 3. [Mount](https://rocket.rs/v0.5-rc/guide/overview/#mounting) the handlers to the server instance.
 
 ### Important
@@ -97,7 +97,22 @@ Content-Type: application/json
 
 
 # Anonymous user sessions
-TBD
+Our server tracks user anonymous user sessions. 
+This basically means that the user doesn't have to sign up to use the service and its features.
+
+Each session is identified by its _id_. 
+On the server they are stored in the [SessionsTracker]() instance, on the user side they are stored in a [cookie]().
+
+What can be customized with a [config]():
+- Sessions lifetime: sessions are active for a certain lifetime, which is updated on each new request from a respective session;
+- Sessions handling intervals: sessions data saving and old sessions cleaning are executed on a specified interval.
+When a session is cleared it's removed from the tracker and its data is deleted from the filesystem;
+- Sessions user data folder: each session has its own folder fot its data, and these folders are created in a parent folder for sessions data;
+- Sessions tracker data: data from the tracker is saved into a file on the filesystem.
+
+### Current usage
+Currently sessions are only used to identify users and map their data to them.
+
 
 # Code overview
 TBD
