@@ -56,6 +56,55 @@ Field `compiled_file_name` provides information about file location in the curre
 Fields `stdout` and `stderr` contains result of executing of compilation and also provides by `.output()` method of `Command` crate.
 
 
+
+# Run compilation
+
+To compile some source code file `test.cpp` with options `-g --std=c++17 -Wall` using Compiler module input data should be put in `InputData` struct, for example as follows
+
+```
+let input_data = InputData {
+        compiler_type: CompilerType::Cpp,
+        source_code_file_path: PathBuf::from("./temp/src/test.cpp"),
+        compiled_directory_path: PathBuf::from("./temp/bin/"), 
+        compiler_options: String::from("-g --std=c++17 -Wall -o"),        
+};
+```
+
+After that `run_compilation` method from `Handler` module of the Compiler should be called:
+
+```
+let output_data = run_compilation(&input_data);
+```
+
+This method returns `Result` type (to be more precise `Result<OutputData, &'static str>`). 
+
+Returned `OutputData` could be processed for example in such way:
+
+```
+Ok(output_data) => {
+            println!(">> Compiling status: {}", output_data.status_code.unwrap());
+            println!(">> Compiled file path: {}", output_data.compiled_file_name.into_os_string().into_string().unwrap());
+    
+            println!(">> Value of stdout:");
+            println!("{}", output_data.stdout);
+    
+            println!(">> Value of stderr:");
+            println!("{}", output_data.stderr);
+    
+            Ok(())
+}
+```
+
+or in case of some errors:
+
+```
+Err(e) => {
+            println!("Error compiling: {:?}", e);
+            Err(Error::new(ErrorKind::Other, e))
+}
+```
+
+
 ***
 
 
