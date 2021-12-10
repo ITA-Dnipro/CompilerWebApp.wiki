@@ -12,7 +12,7 @@ pub fn run_code<'time>(
 ### Args
 * `lang` - CompilerType's enum variant, corresponds to compiled language
 * `object_path` - path to shared object
-* `logger` - logger
+* `logger` - logger (it is initialized from outside, usually from backend)
 ### Result
 * `Result<OutputData, Error>`
 * `OutputData` is a struct that contains results of running code: stdout, stderr
