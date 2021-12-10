@@ -17,7 +17,7 @@ pub fn run_code<'time>(
 * `Result<OutputData, Error>`
 #
 * `OutputData` is a struct that contains results of running code: stdout, stderr
-Struct to hold results of running user code
+
 Fields:
 * `stdout` both stdout and stderr of runned code
 * `stderr` error messages, that descripe what went wrong
