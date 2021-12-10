@@ -18,6 +18,14 @@ pub fn run_code<'time>(
 * `OutputData` is a struct that contains results of running code: stdout, stderr
 
 # Config
+### Configurable values
+Typical config.yaml file looks like that:
+```
+# execution time limit, in ms
+execution_limit: 1000
+# function to run from shared object, usually main
+entry_point: main
+```
 ### Config path
 Runner tries to find config file in following order:
 * read path from `CWA_RUNNER_CONFIG_PATH` environment variable
