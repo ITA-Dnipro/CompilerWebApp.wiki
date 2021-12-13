@@ -100,6 +100,8 @@ Content-Type: application/json
 Our server tracks user anonymous user sessions. 
 This basically means that the user doesn't have to sign up to use the service and its features.
 
+![sessions_sequence_diagram](images/backend/sessions_seq.png)
+
 Each session is identified by its _id_. 
 On the server they are stored in the [SessionsTracker](https://github.com/ITA-Dnipro/CompilerWebApp/blob/develop/webapp/src/http_handlers/sessions/sessions_tracker.rs) instance, on the user side they are stored in a [cookie](https://github.com/ITA-Dnipro/CompilerWebApp/blob/develop/webapp/src/http_handlers/sessions/session.rs#:~:text=match%20cookies.get_private(%22session_id%22)).
 
