@@ -131,6 +131,9 @@ Compiler consists of modules like this:
 ## Handler
 The main module for using Compiler. 
 
+
+### `run_compilation()` function
+
 The main function is `run_compilation(...)`. It provides compilation "pipeline":
 1. Load configuration file, specified by file name constant
 
@@ -155,15 +158,72 @@ which is joined to current directory of Compiler running environment:
 
 `let parsing_result = parse_compiler_options(&options);`
 
-And then process `parsing_result` in such way:
+Then if `parsing_result` is `Ok(mut parsed_options)` it returns HashMap `parsed_options` (its type is `HashMap<String, String>`). First `String` in HashMap contains **key** of the compiler option and second - **value** of this option (if its type is _key=value_);
 
-* extract option keys in separate list `options_keys` (for filtration purposes)
-* filter options by `options_whitelist` to get list of given options' keys `declined_keys` not presented in whitelist `options_whitelist` (which was read from configuration file)
+ with  process it in such way:
+
+* to extract option keys in separate list `options_keys` (for filtration purposes) using `parsed_options.keys()`
+
+* to filter keys of options by `options_whitelist` (actually, list of options' keys) to get list of given options' keys (`declined_keys`) not presented in whitelist (`options_whitelist`) (which was read from configuration file)
 
 `let filtering_result = filter_compiler_options(&options_keys, &options_whitelist);`
 
 
-* 
+* to remove from keys (`declined_keys`) not presented in whitelist 
+
+`parsed_options.drain_filter(|k, _v| declined_keys.contains(k))`
+
+
+* to collect `accepted_options` (their keys are presented in _whitelist_) 
+
+```
+    accepted_options = parsed_options.into_iter()
+        .map(
+            |(key, value)| 
+                if value.len() > 0 { 
+                    format!("{}={}", key, value)
+                } 
+                else { 
+                    format!("{}", key) 
+                }).collect();
+```
+
+and `declined_options` (their keys are _not_ presented in _whitelist_)
+
+
+* to replace given compiler options with filtered `accepted_options` list 
+
+`updated_input_data.compiler_options = accepted_options.join(" ");`
+
+which will be used in compilation process.
+
+
+5. Select specific `compiler` object, which corresponds to value of `compiler_type` field in `input_data`
+
+`let compiler = select_compiler(&updated_input_data.compiler_type);`
+
+
+6. Run compilation using `compile()` method of `compiler`
+
+`let mut output_data = compiler.compile(&updated_input_data)?;`
+
+
+7. Prepare `output_data` struct, for instance, in such way:
+
+```
+    output_data.stderr.push_str("Declined compiler options list:\n");
+
+    for key in declined_options {
+        output_data.stderr.push_str("-");
+        output_data.stderr.push_str(&key.to_owned());
+        output_data.stderr.push_str("\n");
+    }
+ 
+    output_data.stderr.push_str("\n");
+```
+
+
+### `select_compiler()` function
 
 
 ## Data
