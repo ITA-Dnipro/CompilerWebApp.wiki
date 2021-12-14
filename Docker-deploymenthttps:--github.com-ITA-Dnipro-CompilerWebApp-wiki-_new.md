@@ -32,12 +32,16 @@ RUN rustup default nightly
 
 # Build Docker container
 
+To build Docker container such command must be used:
+
 ```
 docker build -t compiler-web-app-docker .
 ```
 
 
 # Run Docker-container
+
+To run Docker container such command must be used:
 
 ```
 docker run -ti -p 8000:8000 \
