@@ -62,6 +62,8 @@ Fields `stdout` and `stderr` contains result of executing of compilation and als
 To compile some source code file `test.cpp` with options `-g --std=c++17 -Wall` using Compiler module input data should be put in `InputData` struct, for example as follows
 
 ```
+extern crate compiler;
+
 let input_data = InputData {
         compiler_type: CompilerType::Cpp,
         source_code_file_path: PathBuf::from("./temp/src/test.cpp"),
@@ -107,8 +109,51 @@ Err(e) => {
 
 ***
 
+# Modules of Compiler
+
+Compiler consists of modules like this:
+
+`pub` (public API)
+* Handler 
+* Data 
+    * `InputData` struct
+    * `OutputData` struct
+
+`pub(crate)` (internal crate usage)
+* Config
+    * `Common` struct
+    * `Compiler` struct
+* Compilers
+* Options
+* Storage
 
 
+## Handler
+
+
+
+## Data
+
+
+
+## Config
+
+
+
+## Compilers
+
+
+
+## Options
+
+
+## Storage
+
+
+
+
+
+***
 Some image for example:
 ![Compiler modules](images/compiler/compiler_modules_diagram.png) 
 
