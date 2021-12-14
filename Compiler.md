@@ -195,7 +195,9 @@ That is why it is possible to use returned box (`Box<dyn Compiler>`) that holds 
 
 ## Data
 
+
 ### `InputData` struct {#input-data-struct}
+
 
 Struct `InputData` contains such fields as:
 
@@ -222,6 +224,7 @@ Field `source_code_file_path` provides information about file location in the cu
 Field `compiled_directory_path` provides information about directory location in the current environment in which compiled binary file should be placed after user's source code compilation.
 
 Field `compiler_options` contains a string with options (for instance, `-v -g -Wall --std=c++17`)
+
 
 
 ### `OutputData` struct {#output-data-struct}
