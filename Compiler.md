@@ -68,18 +68,18 @@ Err(e) => {
 Compiler consists of modules like this:
 
 `pub` (public API)
-* Handler 
-* Data 
-    * `InputData` struct
-    * `OutputData` struct
+* [Handler](#Handler)
+* [Data](#Data) 
+    * [`InputData`](#input-data-struct) struct 
+    * [`OutputData`](#output-data-struct) struct
 
 `pub(crate)` (internal crate usage)
-* Config
+* [Config](#Config)
     * `Common` struct
-    * `Compiler` struct
-* Compilers
-* Options
-* Storage
+    * `Compiler`(#) struct
+* [Compilers](#Compilers)
+* [Options](#Options)
+* [Storage](#Storage)
 
 
 ## Handler <a name="Handler "></a>
