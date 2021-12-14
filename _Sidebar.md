@@ -4,5 +4,5 @@
 * [Compiler](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Compiler)
 * [Runner](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Runner)
 * Admin panel
-* Docker deployment
+* [Docker deployment](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Docker-deployment)
 
