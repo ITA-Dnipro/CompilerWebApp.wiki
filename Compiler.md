@@ -194,7 +194,7 @@ pub(crate) trait Compiler {
 That is why it is possible to use returned box (`Box<dyn Compiler>`) that holds selected compiler - we can call `compile()` function from any type of compiler
 
 
-## Data {#Data}
+## Data <a name="Data"></a> 
 
 
 ### `InputData` struct <a name="input-data-struct"></a> 
