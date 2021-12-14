@@ -305,8 +305,31 @@ and writes if to the given  file path `file_path: &PathBuf`
 `fs::write(file_path, s)`
 
 
-
 ## Compilers
+
+Module contains such submodules:
+* `compiler`
+* `cpp_compiler`
+* `rust_compiler`
+
+### `compiler` submodule
+
+This submodule defines trait `Compiler`:
+
+pub(crate) trait Compiler {
+    fn compile(&self, input_data: &InputData) -> Result<OutputData, &'static str>;
+}
+
+All of the compilers have to implement this trait and consequently implement unified compiling "interface" - `compile()` function.
+
+
+### `cpp_compiler` submodule
+
+
+
+
+
+### `rust_compiler` submodule
 
 
 
