@@ -146,12 +146,12 @@ which is joined to current directory of Compiler running environment:
 `options_whitelist = select_compiler_options_whitelist(&input_data.compiler_type, &config);`
 
 
-1. Convert string of compiler's options list to vector of strings. This is achieved by splitting by `OPTIONS_SEPARATOR` 
+3. Convert string of compiler's options list to vector of strings. This is achieved by splitting by `OPTIONS_SEPARATOR` 
     
-options = raw_options.split(OPTIONS_SEPARATOR).map(|s| s.to_string()).collect();
+`options = raw_options.split(OPTIONS_SEPARATOR).map(|s| s.to_string()).collect();`
 
 
-3. Parse compiler's options to extract keys from "key and value" pairs or only "key" (if this option does not contain value)
+4. Parse compiler's options to extract keys from "key and value" pairs or only "key" (if this option does not contain value)
 
 `let parsing_result = parse_compiler_options(&options);`
 
