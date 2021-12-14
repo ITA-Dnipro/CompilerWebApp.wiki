@@ -225,6 +225,20 @@ which will be used in compilation process.
 
 ### `select_compiler()` function
 
+This function returns a box (`Box<dyn Compiler>`) that holds selected compiler.
+
+The only argument is `compiler_type` - an value of enum that contains one of the possible type of compiler.
+
+Each compiler in Compilers module implements trait `Compiler`, consequently each compiler have to implement `compile()` function of this trait:
+
+```
+pub(crate) trait Compiler {
+    fn compile(&self, input_data: &InputData) -> Result<OutputData, &'static str>;
+}
+```
+
+That is why it is possible to use returned box (`Box<dyn Compiler>`) that holds selected compiler - we can call `compile()` function from any type of compiler
+
 
 ## Data
 
