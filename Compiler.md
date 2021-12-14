@@ -129,7 +129,41 @@ Compiler consists of modules like this:
 
 
 ## Handler
+The main module for using Compiler. 
 
+The main function is `run_compilation(...)`. It provides compilation "pipeline":
+1. Load configuration file, specified by file name constant
+
+`const CONFIG_FILE_NAME:     &str = r"CompilerConfig.yaml";`
+
+which is joined to current directory of Compiler running environment:
+
+`env::current_dir()`
+
+
+2. Get whitelist of specific compiler's options
+
+`options_whitelist = select_compiler_options_whitelist(&input_data.compiler_type, &config);`
+
+
+1. Convert string of compiler's options list to vector of strings. This is achieved by splitting by `OPTIONS_SEPARATOR` 
+    
+options = raw_options.split(OPTIONS_SEPARATOR).map(|s| s.to_string()).collect();
+
+
+3. Parse compiler's options to extract keys from "key and value" pairs or only "key" (if this option does not contain value)
+
+`let parsing_result = parse_compiler_options(&options);`
+
+And then process `parsing_result` in such way:
+
+* extract option keys in separate list `options_keys` (for filtration purposes)
+* filter options by `options_whitelist` to get list of given options' keys `declined_keys` not presented in whitelist `options_whitelist` (which was read from configuration file)
+
+`let filtering_result = filter_compiler_options(&options_keys, &options_whitelist);`
+
+
+* 
 
 
 ## Data
