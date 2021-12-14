@@ -197,7 +197,7 @@ That is why it is possible to use returned box (`Box<dyn Compiler>`) that holds 
 ## Data
 
 
-<a name="input-data-struct"></a> ### `InputData` struct
+### `InputData` struct <a name="input-data-struct"></a> 
 
 
 Struct `InputData` contains such fields as:
@@ -228,7 +228,7 @@ Field `compiler_options` contains a string with options (for instance, `-v -g -W
 
 
 
-<a name="output-data-struct"></a> ### `OutputData` struct
+### `OutputData` struct <a name="output-data-struct"></a>
 
 
 Struct `OutputData` contains such fields as:
