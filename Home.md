@@ -2,10 +2,8 @@
 
 Here You can find information about **CompilerWebApp**.
 
-<img src="images/common/cw-logo.png" alt="drawing" width="200" />
+<img src="images/common/cw-logo.png" alt="drawing" width="500" />
 
-
-![CompilerWebApp_logo](images/common/cw-logo.png|width=50px)
 
 
 
