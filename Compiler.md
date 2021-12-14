@@ -82,7 +82,7 @@ Compiler consists of modules like this:
 * [Storage](#Storage)
 
 
-## Handler <a name="Handler "></a>
+## Handler <a name="Handler"></a>
 The main module for using Compiler. 
 
 
@@ -194,7 +194,7 @@ pub(crate) trait Compiler {
 That is why it is possible to use returned box (`Box<dyn Compiler>`) that holds selected compiler - we can call `compile()` function from any type of compiler
 
 
-## Data <a name="Data "></a>
+## Data {#Data}
 
 
 ### `InputData` struct <a name="input-data-struct"></a> 
