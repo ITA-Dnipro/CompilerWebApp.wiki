@@ -1,5 +1,7 @@
 # Dockerfile
 
+Actual Dockerfile look like as follows:
+
 ```
 FROM rust:1.40 as builder
 
