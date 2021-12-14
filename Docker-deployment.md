@@ -1,4 +1,4 @@
-TBD
+# Dockerfile
 
 ```
 FROM rust:1.40 as builder
@@ -26,4 +26,21 @@ RUN rustup default nightly
 #RUN cargo build
 
 #CMD ["cargo", "run"]
+```
+
+# Build Docker container
+
+```
+docker build -t compiler-web-app-docker .
+```
+
+
+# Run Docker-container
+
+```
+docker run -ti -p 8000:8000 \
+    -v /mnt/d/rust/compiler-web-app-docker/CompilerWebApp:/usr/src/CompilerWebApp \
+    -w /usr/src/CompilerWebApp/webapp \
+    compiler-web-app-docker \
+    /bin/bash -c "cargo build && cargo run"
 ```
