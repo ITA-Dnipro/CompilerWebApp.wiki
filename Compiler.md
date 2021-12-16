@@ -276,8 +276,23 @@ All of the compilers have to implement this trait and consequently implement uni
 ## Options <a name="Options"></a>
 
 
+### `filter_compiler_options()` function
+
+
+### `parse_compiler_options()` function
+
+
+### `extract_key_and_value()` function
+
+
+### `to_hashset()` function
+
+
+
+
 ## Storage <a name="Storage"></a>
 
+### `generate_filename()` function
 
 
 # Communication with Backend
