@@ -2,7 +2,7 @@
 
 Here You can find information about **CompilerWebApp**.
 
-<img src="images/common/cw-logo.png" alt="drawing" width="500" align="center" />
+<img src="images/common/cw-logo.png" alt="drawing" width="500" align="right" />
 
 
 
