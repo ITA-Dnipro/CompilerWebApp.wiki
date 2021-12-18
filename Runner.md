@@ -24,7 +24,7 @@ pub fn run_code<'time>(
 ### Result
 * `Result<OutputData, Error>`
 #
-* <a name="OutputData> `OutputData` </a> is a struct that contains results of running code: stdout, stderr
+* <a name="OutputData"> `OutputData` </a> is a struct that contains results of running code: stdout, stderr
 
 > Fields:
 > * `stdout` both stdout and stderr of runned code
