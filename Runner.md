@@ -56,6 +56,17 @@ Silence and redirect output from stdout and stderr
 > // all prints now work as usually
 > println!("what comes from pipe: {}", str::from_utf8(&buf).unwrap());
 > ```
+# Shared library wrapper
+A shrared lib (https://github.com/tyleo/sharedlib) wrapper. Opens a shared library at the specified path. The path is used in conjunction with platform specific shared library search paths to determine which shared library will be opened. Search paths vary across environments and are not discussed in this documentation. The behavior of this function when it is called on the same path multiple times is platform specific. 
+
+Create instance with `new` method:
+```rust 
+pub(crate) fn new(logger: &'a Logger, path: PathBuf, name: String) -> Result<Self, Error>
+```
+### Args
+* `logger` - logger to log to
+* `path` - path to find shared object at
+* `name` - function to find (usually main)
 # Config
 ### Configurable values
 Typical config.yaml file looks like that:
