@@ -23,6 +23,9 @@ Fields:
 * `stderr` error messages, that descripe what went wrong
 * `exit_code` process's exit exit
 
+# Filters
+![CompilerWebApp](images/runner/filters_scheme.png)
+
 # Config
 ### Configurable values
 Typical config.yaml file looks like that:
