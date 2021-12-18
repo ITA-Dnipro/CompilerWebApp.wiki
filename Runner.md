@@ -36,8 +36,8 @@ To implements system calls filtering mechanism we use seccompiler crate (https:/
 
 
 # File Descriptors divertion
-One of the requirements of running custom code is to show its output. To do it we use <a href="https://man7.org/linux/man-pages/man2/dup.2.html"> `dup2` </a> system call that makes refering to <a href="https://man7.org/linux/man-pages/man2/pipe.2.html"> `pipe` </a> fd. Runner module has `Divertion` struct that is by itself a wrapper aroud `dup` syscall.
-## Divertion (<a href="https://github.com/ITA-Dnipro/CompilerWebApp/blob/develop/runner/lib/fd_divertion/fd_divertion.rs"> Source </a>)
+One of the requirements of running custom code is to show its output. To do it we use <a href="https://man7.org/linux/man-pages/man2/dup.2.html"> `dup2` </a> system call that makes refering to <a href="https://man7.org/linux/man-pages/man2/pipe.2.html"> `pipe` </a> fd. Runner module has <a href="https://github.com/ITA-Dnipro/CompilerWebApp/blob/develop/runner/lib/fd_divertion/fd_divertion.rs">`Divertion` </a> struct that is by itself a wrapper aroud `dup` syscall.
+## Divertion
 Silence and redirect output from stdout and stderr
 >  Example
 > ```rust
