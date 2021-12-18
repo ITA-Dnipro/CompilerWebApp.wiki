@@ -95,6 +95,12 @@ Content-Type: application/json
 ```
 `runner_output` field is only present if the `execute` flag is true and the code could be compiled.
 
+## `GET /admin` endpoint
+Returns administration panel that allows admin to change configuration variables. 
+To authorize enter access token that is hold by `ENV_CWA_ADMIN_TOKEN` environment variable.
+
+## `POST /admin` endpoint
+Sends configuration variables to be set. Only authorized users are allowed to make changes.
 
 # Anonymous user sessions
 Our server tracks user anonymous user sessions. 
