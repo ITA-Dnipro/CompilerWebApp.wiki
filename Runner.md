@@ -2,7 +2,7 @@
 Module that runs user code.
 ## To run shared object
 Use run_code function:
-```
+```rust
 pub fn run_code<'time>(
     lang: CompilerType,
     object_path: PathBuf, 
@@ -34,10 +34,32 @@ pub(crate) trait Runner<'time> {
 To implements system calls filtering mechanism we use seccompiler crate (https://github.com/rust-vmm/seccompiler). It provides easy-to-use Linux seccomp-bpf jailing.
 ![CompilerWebApp](images/runner/filters_scheme.png)
 
+
+# File Descriptors divertion
+One of the requirements of running custom code is to show its output. To do it we use <a href="https://man7.org/linux/man-pages/man2/dup.2.html"> `dup2` </a> system call that makes refering to <a href="https://man7.org/linux/man-pages/man2/pipe.2.html"> `pipe` </a> fd. Runner module has `Divertion` struct that is by itself a wrapper aroud `dup` syscall.
+## Divertion (<a href="https://github.com/ITA-Dnipro/CompilerWebApp/blob/develop/runner/lib/fd_divertion/fd_divertion.rs"> Source </a>)
+Silence and redirect output from stdout and stderr
+>  Example
+> ```rust
+> crate::fd_divertion::fd_divertion::Divertion;
+> use std::str;
+> // creates new pipe under the hood
+> let mut div = Divertion::new().unwrap();
+> // do fd divertion
+> // when call this method all stdout/stderr output redirects to pipe and then can be read
+> div.divert();
+> println!("print after divert");
+> let mut buf: Vec<u8> = Vec::new();
+> div.read_to_end(&mut buf).unwrap();
+> // dropping struct releases stdout/stderr to its normal state
+> drop (div);
+> // all prints now work as usually
+> println!("what comes from pipe: {}", str::from_utf8(&buf).unwrap());
+> ```
 # Config
 ### Configurable values
 Typical config.yaml file looks like that:
-```
+```yaml
 # execution time limit, in ms
 execution_limit: 1000
 # function to run from shared object, usually main
