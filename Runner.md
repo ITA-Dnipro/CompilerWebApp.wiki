@@ -12,7 +12,7 @@ pub fn run_code<'time>(
 ### Args
 * `lang` - CompilerType's enum variant, corresponds to compiled language
 * `object_path` - path to shared object
-* `logger` - logger (it is initialized from outside, usually from backend)
+* <a href="https://docs.rs/slog/latest/slog/"> `logger` </a> - logger to log to (it is initialized from outside, usually from backend)
 
 ### Result
 * `Result<OutputData, Error>`
@@ -64,7 +64,7 @@ Create instance with `new` method:
 pub(crate) fn new(logger: &'a Logger, path: PathBuf, name: String) -> Result<Self, Error>
 ```
 ### Args
-* `logger` - logger to log to
+* <a href="https://docs.rs/slog/latest/slog/"> `logger` </a> - logger to log to
 * `path` - path to find shared object at
 * `name` - function to find (usually main)
 # Config
