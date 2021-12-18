@@ -1,5 +1,6 @@
 # Overview
 Module that runs user code.
+![CompilerWebApp](images/runner/runner_overview.png)
 ## To run shared object
 Use run_code function:
 ```rust
@@ -9,20 +10,20 @@ pub fn run_code<'time>(
     logger: &'time Logger
 ) -> Result<OutputData, Error> 
 ```
-### Args
-* `lang` - CompilerType's enum variant, corresponds to compiled language
-* `object_path` - path to shared object
-* <a href="https://docs.rs/slog/latest/slog/"> `logger` </a> - logger to log to (it is initialized from outside, usually from backend)
+> ### Args
+> * `lang` - CompilerType's enum variant, corresponds to compiled language
+> * `object_path` - path to shared object
+> * <a href="https://docs.rs/slog/latest/slog/"> `logger` </a> - logger to log to (it is initialized from outside, usually from backend)
 
 ### Result
 * `Result<OutputData, Error>`
 #
 * `OutputData` is a struct that contains results of running code: stdout, stderr
 
-Fields:
-* `stdout` both stdout and stderr of runned code
-* `stderr` error messages, that descripe what went wrong
-* `exit_code` process's exit exit
+> Fields:
+> * `stdout` both stdout and stderr of runned code
+> * `stderr` error messages, that descripe what went wrong
+> * `exit_code` process's exit exit
 ### Runner trait 
 All runners that intend to launch custom code have to implement the <a href="https://github.com/ITA-Dnipro/CompilerWebApp/blob/develop/runner/lib/runner/mod.rs"> Runner </a> trait.
 ```
@@ -59,14 +60,32 @@ Silence and redirect output from stdout and stderr
 # Shared library wrapper
 A shrared lib (https://github.com/tyleo/sharedlib) wrapper. Opens a shared library at the specified path. The path is used in conjunction with platform specific shared library search paths to determine which shared library will be opened. Search paths vary across environments and are not discussed in this documentation. The behavior of this function when it is called on the same path multiple times is platform specific. 
 
-Create instance with `new` method:
+Create instance with `new`:
 ```rust 
 pub(crate) fn new(logger: &'a Logger, path: PathBuf, name: String) -> Result<Self, Error>
 ```
-### Args
-* <a href="https://docs.rs/slog/latest/slog/"> `logger` </a> - logger to log to
-* `path` - path to find shared object at
-* `name` - function to find (usually main)
+
+> ### Args
+> * <a href="https://docs.rs/slog/latest/slog/"> `logger` </a> - logger to log to
+> * `path` - path to find shared object at
+> * `name` - function to find (usually main)
+
+Get target function with `shared_func` method and launch it: 
+```rust
+pub(crate) fn shared_func(&self) -> Result<Func<extern "C" fn() -> i32>, Error>
+```
+### Example
+```rust
+let drain = slog::Discard;
+let logger = slog::Logger::root(drain, o!());
+let lib = Lib::new(
+    logger,
+    PathBuf::from("libmy_function.so"),
+    String::from("main")
+)?;
+let shared_func = lib.shared_func()?.get();
+shared_func();
+```
 # Config
 ### Configurable values
 Typical config.yaml file looks like that:
