@@ -6,7 +6,7 @@ The process of execution may be divided into several steps
 2. Apply <a href="https://en.wikipedia.org/wiki/Berkeley_Packet_Filter"> `bpf filters` </a> to child process.
 3. Launch `main` function from shared object. See <a href="https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Compiler"> `Compiler` </a>.
 4. Waid child process to stop using <a href="https://linux.die.net/man/2/waitpid" > `waitpid` </a> system call.
-5. Obtain [results](#Outputdata) (stdout/stderr output).
+5. Obtain [results](#OutputData) (stdout/stderr output).
 ## To run shared object
 Use run_code function:
 ```rust
@@ -24,7 +24,7 @@ pub fn run_code<'time>(
 ### Result
 * `Result<OutputData, Error>`
 #
-* `OutputData` is a struct that contains results of running code: stdout, stderr
+* <a name="OutputData> `OutputData` </a> is a struct that contains results of running code: stdout, stderr
 
 > Fields:
 > * `stdout` both stdout and stderr of runned code
