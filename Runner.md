@@ -1,6 +1,6 @@
 # Overview
 Module that runs user code.
-![CompilerWebApp](images/runner/rdunner_overview.png)
+![CompilerWebApp](images/runner/runner_overview.png)
 ## To run shared object
 Use run_code function:
 ```rust
