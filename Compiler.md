@@ -3,11 +3,142 @@
 Compiler module allows to **compile** user's source code and and **receive** the results of the compilation 
 There is also a possibility to use some compiler options, which are presented in configuration file - section "whitelist".
 
-# Communication with Backend
+# Modules of Compiler
 
-Compiler module communicates with Backend using structs:
-* `InputData `
-* `OutputData `
+Compiler consists of modules like this:
+
+`pub` (public API)
+* [Handler](#Handler)
+* [Data](#Data) 
+    * [`InputData`](#input-data-struct) struct 
+    * [`OutputData`](#output-data-struct) struct
+
+`pub(crate)` (internal crate usage)
+* [Config](#Config)
+    * `Common` struct
+    * `Compiler`(#) struct
+* [Compilers](#Compilers)
+* [Options](#Options)
+* [Storage](#Storage)
+
+
+## Handler <a name="Handler"></a>
+The main module for using Compiler. 
+
+
+### `run_compilation()` function <a name="run_compilation"></a>
+
+The main function is `run_compilation(...)`. It provides compilation "pipeline":
+1. Load configuration file, specified by file name constant
+
+`const CONFIG_FILE_NAME:     &str = r"CompilerConfig.yaml";`
+
+which is joined to current directory of Compiler running environment:
+
+`env::current_dir()`
+
+
+2. Get whitelist of specific compiler's options
+
+`options_whitelist = select_compiler_options_whitelist(&input_data.compiler_type, &config);`
+
+
+3. Convert string of compiler's options list to vector of strings. This is achieved by splitting by `OPTIONS_SEPARATOR` 
+    
+`options = raw_options.split(OPTIONS_SEPARATOR).map(|s| s.to_string()).collect();`
+
+
+4. Parse compiler's options to extract keys from "key and value" pairs or only "key" (if this option does not contain value)
+
+`let parsing_result = parse_compiler_options(&options);`
+
+Then if `parsing_result` is `Ok(mut parsed_options)` it returns HashMap `parsed_options` (its type is `HashMap<String, String>`). First `String` in HashMap contains **key** of the compiler option and second - **value** of this option (if its type is _key=value_);
+
+ with  process it in such way:
+
+* to extract option keys in separate list `options_keys` (for filtration purposes) using `parsed_options.keys()`
+
+* to filter keys of options by `options_whitelist` (actually, list of options' keys) to get list of given options' keys (`declined_keys`) not presented in whitelist (`options_whitelist`) (which was read from configuration file)
+
+`let filtering_result = filter_compiler_options(&options_keys, &options_whitelist);`
+
+
+* to remove from keys (`declined_keys`) not presented in whitelist 
+
+`parsed_options.drain_filter(|k, _v| declined_keys.contains(k))`
+
+
+* to collect `accepted_options` (their keys are presented in _whitelist_) 
+
+```
+    accepted_options = parsed_options.into_iter()
+        .map(
+            |(key, value)| 
+                if value.len() > 0 { 
+                    format!("{}={}", key, value)
+                } 
+                else { 
+                    format!("{}", key) 
+                }).collect();
+```
+
+and `declined_options` (their keys are _not_ presented in _whitelist_)
+
+
+* to replace given compiler options with filtered `accepted_options` list 
+
+`updated_input_data.compiler_options = accepted_options.join(" ");`
+
+which will be used in compilation process.
+
+
+5. Select specific `compiler` object, which corresponds to value of `compiler_type` field in `input_data`
+
+`let compiler = select_compiler(&updated_input_data.compiler_type);`
+
+
+6. Run compilation using `compile()` method of `compiler`
+
+`let mut output_data = compiler.compile(&updated_input_data)?;`
+
+
+7. Prepare `output_data` struct, for instance, in such way:
+
+```
+    output_data.stderr.push_str("Declined compiler options list:\n");
+
+    for key in declined_options {
+        output_data.stderr.push_str("-");
+        output_data.stderr.push_str(&key.to_owned());
+        output_data.stderr.push_str("\n");
+    }
+ 
+    output_data.stderr.push_str("\n");
+```
+
+
+### `select_compiler()` function <a name="select_compiler"></a>
+
+This function returns a box (`Box<dyn Compiler>`) that holds selected compiler.
+
+The only argument is `compiler_type` - an value of enum that contains one of the possible type of compiler.
+
+Each compiler in Compilers module implements trait `Compiler`, consequently each compiler have to implement `compile()` function of this trait:
+
+```
+pub(crate) trait Compiler {
+    fn compile(&self, input_data: &InputData) -> Result<OutputData, &'static str>;
+}
+```
+
+That is why it is possible to use returned box (`Box<dyn Compiler>`) that holds selected compiler - we can call `compile()` function from any type of compiler
+
+
+## Data <a name="Data"></a> 
+
+
+### `InputData` struct <a name="input-data-struct"></a> 
+
 
 Struct `InputData` contains such fields as:
 
@@ -36,9 +167,11 @@ Field `compiled_directory_path` provides information about directory location in
 Field `compiler_options` contains a string with options (for instance, `-v -g -Wall --std=c++17`)
 
 
-***
 
-Struct `OutputData ` contains such fields as:
+### `OutputData` struct <a name="output-data-struct"></a>
+
+
+Struct `OutputData` contains such fields as:
 
 ```
 pub struct OutputData {
@@ -57,11 +190,123 @@ Fields `stdout` and `stderr` contains result of executing of compilation and als
 
 
 
-# Run compilation
+## Config <a name="Config"></a>
+
+Configuration of `Compiler` is stored in `Config` struct.
+
+
+### `Config` struct <a name="Config-struct"></a>
+
+This struct contains  two kinds of fields:
+* common parameters
+* specific parameters for each compiler
+
+There are two compilers `gcc` and `rustc` now: 
+
+```
+#[derive(Debug, Serialize, Deserialize)]
+pub (crate) struct Config {
+    pub(crate) common: Common,
+    pub(crate) gcc: Compiler,
+    pub(crate) rustc: Compiler,
+}
+```
+
+### `load_config()` function <a name="load_config"></a>
+
+Function loads configuration from given path (`config_file_path: PathBuf`).
+
+If not file exists by given `config_file_path` 
+
+`!Path::new(config_file_path.to_str().unwrap()).exists()`
+
+then default configuration generated by `get_default_config()` function. And then this default config is written to the given `config_file_path`.
+
+In case of errors during config extraction
+
+`Figment::new().merge(Yaml::file(config_file_path.clone())).extract()`
+
+default configuration generated by `get_default_config()` as well.
+
+
+### `get_default_config()` function <a name="get_default_config"></a>
+
+Function generated default configuration values.
+
+
+### `write_config()` function <a name="write_config"></a>
+
+Function serialises configuration struct `config: &Config` to YAML-string
+
+`let s = serde_yaml::to_string(config).unwrap();`
+
+and writes if to the given  file path `file_path: &PathBuf`
+
+`fs::write(file_path, s)`
+
+
+## Compilers <a name="Compilers"></a>
+
+Module contains such submodules:
+* `compiler`
+* `cpp_compiler`
+* `rust_compiler`
+
+### `compiler` submodule <a name="compiler-submodule"></a>
+
+This submodule defines trait `Compiler`:
+
+pub(crate) trait Compiler {
+    fn compile(&self, input_data: &InputData) -> Result<OutputData, &'static str>;
+}
+
+All of the compilers have to implement this trait and consequently implement unified compiling "interface" - `compile()` function.
+
+
+### `cpp_compiler` submodule <a name="cpp_compiler-submodule"></a>
+
+
+
+
+
+### `rust_compiler` submodule <a name="rust_compiler-submodule "></a>
+
+
+
+## Options <a name="Options"></a>
+
+
+### `filter_compiler_options()` function
+
+
+### `parse_compiler_options()` function
+
+
+### `extract_key_and_value()` function
+
+
+### `to_hashset()` function
+
+
+
+
+## Storage <a name="Storage"></a>
+
+### `generate_filename()` function
+
+
+# Communication with Backend
+
+Compiler module communicates with Backend using structs:
+* [`InputData`](#input-data-struct)
+* [`OutputData`](#output-data-struct)
+
 
 To compile some source code file `test.cpp` with options `-g --std=c++17 -Wall` using Compiler module input data should be put in `InputData` struct, for example as follows
 
 ```
+extern crate compiler;
+
 let input_data = InputData {
         compiler_type: CompilerType::Cpp,
         source_code_file_path: PathBuf::from("./temp/src/test.cpp"),
@@ -70,7 +315,10 @@ let input_data = InputData {
 };
 ```
 
-After that `run_compilation` method from `Handler` module of the Compiler should be called:
+
+# Run compilation
+
+After filling `InputData` struct that `run_compilation` method from `Handler` module of the Compiler should be called:
 
 ```
 let output_data = run_compilation(&input_data);
@@ -107,8 +355,7 @@ Err(e) => {
 
 ***
 
-
-
+***
 Some image for example:
 ![Compiler modules](images/compiler/compiler_modules_diagram.png) 
 
