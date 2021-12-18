@@ -24,6 +24,7 @@ Fields:
 * `exit_code` process's exit exit
 
 # Filters
+To implements system calls filtering mechanism we use seccompiler crate (https://github.com/rust-vmm/seccompiler). It provides easy-to-use Linux seccomp-bpf jailing.
 ![CompilerWebApp](images/runner/filters_scheme.png)
 
 # Config
