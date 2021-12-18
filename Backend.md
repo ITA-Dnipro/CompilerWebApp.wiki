@@ -42,7 +42,7 @@ In older versions you would need to do it manually.
 
 If you find documentation on Rocket be sure to check which version it is for, because some things may not make sense.
 
-# Endpoints overview
+# Endpoints overview <a name="Endpoints"> </a>
 
 ## `GET /` endpoint
 Returns `index.html`. If the user has previously submitted code, it will be rendered on the page.
