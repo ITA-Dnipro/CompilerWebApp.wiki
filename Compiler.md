@@ -36,6 +36,10 @@ The main module for using Compiler.
 ### `run_compilation()` function <a name="run_compilation"></a>
 
 The main function is `run_compilation(...)`. It provides compilation "pipeline":
+
+<img src="images/compiler/CompilationPipeline.jpg" alt="CompilationPipeline" width="7500" align="center" />
+
+
 1. Load configuration file, specified by file name constant
 
 `const CONFIG_FILE_NAME:     &str = r"CompilerConfig.yaml";`
