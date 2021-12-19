@@ -228,6 +228,16 @@ match save_source(...)
     }
 ```
 
+## `GET /` handling
+As you might have noticed, the `"/"` route has both a custom handler and a [fileserver](https://rocket.rs/v0.5-rc/guide/requests/#:~:text=Tip%3A%20Rocket%20makes%20it%20even%20easier%20to%20serve%20static%20files!) mounted onto it.
+```
+        .mount("/", routes![index::get_index])
+        .mount("/", FileServer::from(relative!("static")))
+```
+The need for this has arisen because the custom route that renders user code onto the page and handles sessions only returns the rendered `index.html.tera`.
+But of course a bare html is not enough, so the `FileServer` handler is used to return all the additional style sheets and scripts that make the page work.
+
+
 ## `Session` request guard
 If a handler depends on current session, it need to get the session information somehow.
 This can be achieved with Rocket's [request guards](https://rocket.rs/v0.5-rc/guide/requests/#request-guards).
