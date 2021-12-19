@@ -3,7 +3,7 @@
 Compiler module allows to **compile** user's source code and and **receive** the results of the compilation 
 There is also a possibility to use some compiler options, which are presented in configuration file - section "whitelist".
 
-# Modules of Compiler
+# Modules and usage
 
 **Compiler consists of modules like this:**
 
@@ -21,6 +21,7 @@ There is also a possibility to use some compiler options, which are presented in
 * [Options](#Options)
 * [Storage](#Storage)
 
+***
 
 **Compiler usage:**
 * [Communication with Backend](#CommunicationWithBackend)
