@@ -39,6 +39,7 @@ The main module for using Compiler.
 The main function is `run_compilation(...)`. It provides compilation "pipeline":
 
 <img src="images/compiler/CompilationPipeline.jpg" alt="CompilationPipeline" align="center" />
+<img src="images/compiler/CompilationPipeline.png" alt="CompilationPipeline" align="center" />
 
 
 1. Load configuration file, specified by file name constant
