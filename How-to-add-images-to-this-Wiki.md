@@ -23,3 +23,9 @@ git push origin master
 ```
 ! [CompilerWebApp_logo] (images / common / cw-logo.png)
 ```
+
+or if you want to customize image view (`width` for instance), please, use HTML-code:
+
+```
+<img src="images/common/cw-logo.png" alt="drawing" width="500" align="right" />
+```
