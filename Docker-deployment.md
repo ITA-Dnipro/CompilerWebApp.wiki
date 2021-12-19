@@ -49,7 +49,7 @@ to directory in Docker-image:
 
 Then we choose working directory in Docker-image (`-w` option) with executive binary:
 
-/usr/src/CompilerWebApp/webapp
+`/usr/src/CompilerWebApp/webapp`
 
 And after setting Docker-image name - `compiler-web-app-docker` build and run **CompilerWebApp**:
 
