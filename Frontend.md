@@ -7,3 +7,7 @@
 * Choose compiler options
 * Enter source code text
 * Show results (compiling and execution)
+* Provide access to Administration panel
+
+### Source code submission
+![SourceCodeSubmission](images/frontend/source_code_submission.png)
