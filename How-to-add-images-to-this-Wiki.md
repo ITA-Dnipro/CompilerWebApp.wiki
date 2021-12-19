@@ -6,6 +6,9 @@ To access this directory do as follows:
 
 `git clone https://github.com/ITA-Dnipro/CompilerWebApp.wiki.git`
 
+or pull it, if you have already cloned one:
+
+`git pull https://github.com/ITA-Dnipro/CompilerWebApp.wiki.git`
 
 
 2. In the local repository, copy pictures to a specific directory in **`./images`** directory (for example, `./images/compiler`)
