@@ -14,9 +14,20 @@ Two implementations of `Configurable` are used now.
 > <a href=""> First </a>
 >
 > <a href=""> Second </a>
+### Example
+```rust
+// Both AdminAccessToken and RunnerConfig implement Configurable
+let handlers: Vec<Box<dyn Configurable>> = vec![
+    Box :: from(AdminAccessToken),
+    Box :: from(RunnerConfig)
+];
+rocket::build()
+    .mount("/", routes![index::get_index])
+    .manage(handlers)
+```
 # Authorization
 We use rocket's <a href="https://rocket.rs/v0.5-rc/guide/requests/#request-guards"> `Request Guards` </a> to provide basic authorization.
-In this order we implement `FromRequest` trait for the <a href="" > `AdminUser` </a> struct. Thus from two of the following `POST /admin` handlers the first one is only invoked.
+In this order we implement `FromRequest` trait for the <a href="" > `AdminUser` </a> struct. Thus from two of the following `POST /admin` handlers the first one is only invoked if user is authorized.
 ```rust
 #[post("/admin", data="<settings>")]
 pub fn handle_post_configs
