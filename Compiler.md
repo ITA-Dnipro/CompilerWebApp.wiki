@@ -5,7 +5,7 @@ There is also a possibility to use some compiler options, which are presented in
 
 # Modules of Compiler
 
-*Compiler consists of modules like this:*
+**Compiler consists of modules like this:**
 
 `pub` (public API)
 * [Handler](#Handler)
@@ -22,7 +22,7 @@ There is also a possibility to use some compiler options, which are presented in
 * [Storage](#Storage)
 
 
-*Compiler usage:*
+**Compiler usage:**
 * [Communication with Backend](#CommunicationWithBackend")
 * [Run compilation](#RunCompilation)
 
