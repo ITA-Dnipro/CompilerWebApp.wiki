@@ -5,7 +5,7 @@ There is also a possibility to use some compiler options, which are presented in
 
 # Modules of Compiler
 
-Compiler consists of modules like this:
+*Compiler consists of modules like this:*
 
 `pub` (public API)
 * [Handler](#Handler)
@@ -20,6 +20,12 @@ Compiler consists of modules like this:
 * [Compilers](#Compilers)
 * [Options](#Options)
 * [Storage](#Storage)
+
+
+*Compiler usage:*
+* [Communication with Backend](#CommunicationWithBackend")
+* [Run compilation](#RunCompilation)
+
 
 
 ## Handler <a name="Handler"></a>
@@ -265,37 +271,92 @@ All of the compilers have to implement this trait and consequently implement uni
 
 ### `cpp_compiler` submodule <a name="cpp_compiler-submodule"></a>
 
+This module contains the empty struct `CppCompiler` as syntactically required wrapper for implementing `compile()` method of `Compiler` trait:
 
+```
+impl Compiler for CppCompiler {
+    fn compile(&self, input_data: &InputData) -> Result<OutputData, &'static str> {
+        ...
+    }
+}
+```
+
+The `compile()` method in general performs such steps:
+
+1. Call function `generate_filename()` to generate unique file name for compiled binary file.
+
+2. Run compilation process by executing`g++` compiler
+
+`Command::new("g++")`
+
+with given compiler options:
+
+`compiler_command.arg(option);`
+
+It is necessary to add a `-o` to compiler options - to tell `g++` compiler "make binary":
+
+`let mut output_binary_argument = String::from("-o");`
+
+
+3. After executing `g++` compiler its returned values are sent to object of `OutputData` struct.
 
 
 
 ### `rust_compiler` submodule <a name="rust_compiler-submodule "></a>
 
+This module contains the empty struct `RustCompiler` as syntactically required wrapper for implementing `compile()` method of `Compiler` trait:
+
+```
+impl Compiler for RustCompiler{
+    fn compile(&self, input_data: &InputData) -> Result<OutputData, &'static str> {
+        ...
+    }
+}
+```
 
 
 ## Options <a name="Options"></a>
 
+This module is aimed to compiler options processing and filtering.
 
 ### `filter_compiler_options()` function
+
+This function returns list of declined option wrapped in `Ok()` - if there are one or more option in "options" from "whitelist".
+
+In case of zero number of accepted compiler options - the function returns list of declined option wrapped in `Err()`
 
 
 ### `parse_compiler_options()` function
 
+This function converts vector `Vec<String>` of compiler options to `HashMap<String, String>`:
+* `key` of the `HashMap` contains compiler option's "key" (for instance `-w`, `-g`, `--std`, `-Wall`);
+* `value` of the `HashMap` contains compiler option's "value" (for instance, option `--std=c++17` will be splitted into `--std` (it is a "key") and `c++17` - a "value");
 
 ### `extract_key_and_value()` function
 
+This function uses `Regex`:
 
-### `to_hashset()` function
+`^((?P<key_with_value>-{1,2}[[:alpha:]]+)=(?P<value_with_key>.+))|(?P<single_key>-{1,2}[[:alpha:]]+)$`
 
+to extract `key` and `value` tuple (`(String, String)`)  from single option like this:
 
+* given string `-w` will return `("-w", <empty string>)`;
+* given string `-Wall` will return `("-Wall", <empty string>)`;
+* given string `--std=c++17` will return `("--std", "c++17")`;
+ 
 
 
 ## Storage <a name="Storage"></a>
 
+This module is aimed to perform operations with local storage, first of all - to read source code and to write compilation results.
+
 ### `generate_filename()` function
 
+This function generates unique file name on the basis of current time value.
 
-# Communication with Backend
+
+
+# Communication with Backend <a name="CommunicationWithBackend"></a>
 
 Compiler module communicates with Backend using structs:
 * [`InputData`](#input-data-struct)
@@ -316,7 +377,7 @@ let input_data = InputData {
 ```
 
 
-# Run compilation
+# Run compilation <a name="RunCompilation"></a>
 
 After filling `InputData` struct that `run_compilation` method from `Handler` module of the Compiler should be called:
 
