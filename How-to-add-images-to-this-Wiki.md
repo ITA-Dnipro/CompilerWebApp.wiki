@@ -7,6 +7,7 @@ To access this directory do as follows:
 `git clone https://github.com/ITA-Dnipro/CompilerWebApp.wiki.git`
 
 
+
 2. In the local repository, copy pictures to a specific directory in **`./images`** directory (for example, `./images/compiler`)
 
 3. Send everything to remote Wiki on *github* using command:
