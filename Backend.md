@@ -29,7 +29,7 @@ Here are some useful links:
 Our server uses the [Rocket](https://rocket.rs/v0.5-rc/guide/) framework.
 It provides powerful tools for validating and handling requests, sending responses, and extensive server configurations.
 
-Official guide explains things way better than I ever could, so this page will contain a LOT of links to it.
+Official guide explains things way better than I ever could, so this page will contain links to it.
 
 Main [steps](https://rocket.rs/v0.5-rc/guide/overview/) to write a basic server:
 1. Anotate a main function with the [`#[launch]`](https://rocket.rs/v0.5-rc/guide/overview/#launching) marco;
@@ -37,7 +37,7 @@ Main [steps](https://rocket.rs/v0.5-rc/guide/overview/) to write a basic server:
 3. [Mount](https://rocket.rs/v0.5-rc/guide/overview/#mounting) the handlers to the server instance.
 
 ### Important
-We use Rocket `v.0.5.0-rc1`, which introduces a built-in async runtime for requests handling. 
+We use Rocket `v.0.5.0-rc1`, which introduces a built-in [async runtime](https://docs.rs/tokio/latest/tokio/) for requests handling. 
 In older versions you would need to do it manually.
 
 If you find documentation on Rocket be sure to check which version it is for, because some things may not make sense.
@@ -111,7 +111,7 @@ This basically means that the user doesn't have to sign up to use the service an
 Each session is identified by its _id_. 
 On the server they are stored in the [SessionsTracker](https://github.com/ITA-Dnipro/CompilerWebApp/blob/develop/webapp/src/http_handlers/sessions/sessions_tracker.rs) instance, on the user side they are stored in a [cookie](https://github.com/ITA-Dnipro/CompilerWebApp/blob/develop/webapp/src/http_handlers/sessions/session.rs#:~:text=match%20cookies.get_private(%22session_id%22)).
 
-What can be customized with the config:
+What can be customized with the [config](#BackendConfig):
 - Sessions lifetime: sessions are active for a certain lifetime, which is updated on each new request from a respective session;
 - Sessions handling intervals: sessions data saving and old sessions cleaning are executed on a specified interval.
 When a session is cleared it's removed from the tracker and its data is deleted from the filesystem;
@@ -121,7 +121,7 @@ When a session is cleared it's removed from the tracker and its data is deleted 
 ### Current usage
 Currently sessions are only used to identify users and map their data to them.
 
-# Backend configuration
+# Backend configuration <a name="BackendConfig" />
 Backend configuration was implemented with the [Figment](https://docs.rs/figment/latest/figment/) crate.
 
 Configurable fields are:
