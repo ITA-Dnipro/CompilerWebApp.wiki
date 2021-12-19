@@ -430,14 +430,3 @@ Err(e) => {
 }
 ```
 
-
-***
-
-***
-Some image for example:
-![Compiler modules](images/compiler/compiler_modules_diagram.png) 
-
-
-
-Some image for example:
-![Compiler modules](images/compiler/compiler_modules_diagram.png)
