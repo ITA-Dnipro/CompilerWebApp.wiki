@@ -69,14 +69,4 @@ To be competitive, a product needs to have high quality, performance and securit
 * Docker
 
 
-## Architecture
-
-* Common information
-* Frontend
-* Backend
-* [Compiler](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Compiler)
-* [Runner](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Runner)
-* Admin panel
-
-
 
