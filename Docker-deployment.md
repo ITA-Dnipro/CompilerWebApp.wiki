@@ -47,6 +47,13 @@ to directory in Docker-image:
 `/usr/src/CompilerWebApp`
 
 
+You also need to create a directory 
+
+`/webapp/certificates`
+
+and put the security certificates there, which are required for **https** to work. Please, read more about this on [Backend-page](https://github.com/ITA-Dnipro/CompilerWebApp/wiki/Backend).
+
+
 Then we choose working directory in Docker-image (`-w` option) with executive binary:
 
 `/usr/src/CompilerWebApp/webapp`
@@ -56,26 +63,28 @@ And after setting Docker-image name - `compiler-web-app-docker` build and run **
 `/bin/bash -c "cargo build && cargo run"`
 
 
+***
 
+You can also copy CompilerWebApp source code in Dockerfile in such way:
 
+```
+WORKDIR /usr/src/compiler-web-app
+COPY CompilerWebApp-develop .
 
+RUN cargo install --path ./webapp
+CMD ["webapp"]
+```
 
+or
 
+```
+RUN mkdir ./webapp/certificates
+COPY ../CompilerWebApp-develop/webapp/certificates ./webapp/certificates
 
+WORKDIR /usr/src/CompilerWebApp/webapp
+RUN cargo build
 
+CMD ["cargo", "run"]
+```
 
-
-#WORKDIR /usr/src/compiler-web-app
-#COPY CompilerWebApp-develop .
-
-#RUN cargo install --path ./webapp
-#CMD ["webapp"]
-
-#RUN mkdir ./webapp/certificates
-#COPY ../CompilerWebApp-develop/webapp/certificates ./webapp/certificates
-
-#WORKDIR /usr/src/CompilerWebApp/webapp
-#RUN cargo build
-
-#CMD ["cargo", "run"]
 
