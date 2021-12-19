@@ -23,7 +23,7 @@ There is also a possibility to use some compiler options, which are presented in
 
 
 **Compiler usage:**
-* [Communication with Backend](#CommunicationWithBackend")
+* [Communication with Backend](#CommunicationWithBackend)
 * [Run compilation](#RunCompilation)
 
 
