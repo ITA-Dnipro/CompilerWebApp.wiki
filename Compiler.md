@@ -32,6 +32,7 @@ There is also a possibility to use some compiler options, which are presented in
 ## Handler <a name="Handler"></a>
 The main module for using Compiler. 
 
+<img src="images/compiler/CompilerClassDiagram.jpg" alt="CompilerClassDiagram" align="center" />
 
 ### `run_compilation()` function <a name="run_compilation"></a>
 
@@ -127,6 +128,8 @@ which will be used in compilation process.
     output_data.stderr.push_str("\n");
 ```
 
+<img src="images/compiler/CompilerModulesDiagram.jpg" alt="CompilerModulesDiagram" align="center" />
+
 
 ### `select_compiler()` function <a name="select_compiler"></a>
 
@@ -205,6 +208,9 @@ Fields `stdout` and `stderr` contains result of executing of compilation and als
 
 Configuration of `Compiler` is stored in `Config` struct.
 
+<img src="images/compiler/ConfigDataStruct.jpg" alt="ConfigDataStruct" align="center" />
+
+
 
 ### `Config` struct <a name="Config-struct"></a>
 
@@ -226,6 +232,8 @@ pub (crate) struct Config {
 ### `load_config()` function <a name="load_config"></a>
 
 Function loads configuration from given path (`config_file_path: PathBuf`).
+
+<img src="images/compiler/ConfigPipeline.jpg" alt="ConfigPipeline" align="center" />
 
 If not file exists by given `config_file_path` 
 
@@ -273,6 +281,7 @@ pub(crate) trait Compiler {
 
 All of the compilers have to implement this trait and consequently implement unified compiling "interface" - `compile()` function.
 
+<img src="images/compiler/DynamicCompilerSelection.jpg" alt="DynamicCompilerSelection" align="center" />
 
 ### `cpp_compiler` submodule <a name="cpp_compiler-submodule"></a>
 
@@ -328,6 +337,8 @@ This module is aimed to compiler options processing and filtering.
 
 This function returns list of declined option wrapped in `Ok()` - if there are one or more option in "options" from "whitelist".
 
+<img src="images/compiler/OptionFilteringSets.jpg" alt="OptionFilteringSets" align="center" />
+
 In case of zero number of accepted compiler options - the function returns list of declined option wrapped in `Err()`
 
 
@@ -336,6 +347,7 @@ In case of zero number of accepted compiler options - the function returns list 
 This function converts vector `Vec<String>` of compiler options to `HashMap<String, String>`:
 * `key` of the `HashMap` contains compiler option's "key" (for instance `-w`, `-g`, `--std`, `-Wall`);
 * `value` of the `HashMap` contains compiler option's "value" (for instance, option `--std=c++17` will be splitted into `--std` (it is a "key") and `c++17` - a "value");
+
 
 ### `extract_key_and_value()` function
 
@@ -349,6 +361,7 @@ to extract `key` and `value` tuple (`(String, String)`)  from single option like
 * given string `-Wall` will return `("-Wall", <empty string>)`;
 * given string `--std=c++17` will return `("--std", "c++17")`;
  
+<img src="images/compiler/RegexOptionParsing.jpg" alt="RegexOptionParsing" align="center" />
 
 
 ## Storage <a name="Storage"></a>
